@@ -182,3 +182,36 @@ else
         echo "bat is not installed"
         install_bat
 fi
+
+# ==== KITTY ====
+
+install_kitty() {
+        echo "Installing kitty..."
+        curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+        echo "kitty is up to date"
+}
+
+KITTY_REPO="kovidgoyal/kitty"
+KITTY_GH="https://api.github.com/repos/$KITTY_REPO/releases/latest"
+
+KITTY_LATEST_RELEASE=$(curl -fsSL "$KITTY_GH")
+KITTY_TAG_NAME=$(jq -r '.tag_name | ltrimstr("v")' <<< "$KITTY_LATEST_RELEASE")
+KITTY_RELEASE_NAME=$(jq -r '.name' <<< "$KITTY_LATEST_RELEASE")
+
+if has kitty; then
+        KITTY_CURRENT_VERSION=$(kitty --version | grep -Po "(?<=kitty )\d+(\.\d+)*")
+
+        echo "Latest kitty release: $KITTY_RELEASE_NAME"
+        echo "Current kitty version: $KITTY_CURRENT_VERSION"
+
+        if [[ "$KITTY_TAG_NAME" != "$KITTY_CURRENT_VERSION" ]]; then
+                echo "kitty needs update"
+                install_kitty
+        else
+                echo "kitty is up to date"
+        fi
+else
+        echo "kitty is not installed"
+        install_staship
+fi
+
