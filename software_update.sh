@@ -156,6 +156,7 @@ install_bat() {
         curl -o "$BAT_DEB_FILE" -L "$BAT_DEB_URL"
         sudo dpkg -i "$BAT_DEB_FILE"
         rm "$BAT_DEB_FILE"
+        bat cache --clear
         echo "bat is up to date"
 }
 
