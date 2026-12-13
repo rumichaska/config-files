@@ -21,7 +21,7 @@ end
 
 -- Paste from clipboard if not in SSH
 vim.schedule(function()
-  vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"
+  vim.o.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"
 end)
 
 -- Appearance
