@@ -5,7 +5,7 @@ return {
   build = ":TSUpdate",
   config = function()
     local ts = require("nvim-treesitter")
-    local parsers = { "bash", "css", "html", "json", "kitty", "latex", "python", "r", "scss", "yaml" }
+    local parsers = { "bash", "css", "html", "javascript", "json", "kitty", "latex", "python", "r", "scss", "yaml" }
     local Util = require("util")
 
     -- Install parsers
@@ -14,6 +14,7 @@ return {
     -- Register parsers
     vim.treesitter.language.register("markdown", { "quarto", "rmd" })
     vim.treesitter.language.register("bash", "sh")
+    vim.treesitter.language.register("json", "geojson")
 
     -- Run treesitter features
     vim.api.nvim_create_autocmd("FileType", {

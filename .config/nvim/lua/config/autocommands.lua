@@ -6,7 +6,7 @@ local Util = require("util")
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = Util.augroup("aucmd_highlight_yank"),
   desc = "Highlight when yanking (copying) text",
-  callback = function() vim.hl.on_yank() end,
+  callback = function() vim.hl.hl_op() end,
 })
 
 vim.api.nvim_create_autocmd("BufReadPost", {
@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("FileType", {
   group = Util.augroup("aucmd_indent_scope"),
-  pattern = { "FloaTerm","iron", "lazy", "mason" },
+  pattern = { "FloaTerm", "iron", "lazy", "mason", "help" },
   desc = "Disable `mini.indentscope` by filetype",
   callback = function(event)
     vim.b[event.buf].miniindentscope_disable = true

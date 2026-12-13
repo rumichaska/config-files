@@ -12,7 +12,7 @@ M.icons = {
 
 -- Control LSP customization
 M.lsp = {
-  minihipatterns_disable = {
+  minihipatterns_hexcolor_disable = {
     -- cssls
     css = true,
     scss = true,
