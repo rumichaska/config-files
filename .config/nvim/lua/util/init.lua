@@ -13,9 +13,11 @@ M.icons = {
 -- Control LSP customization
 M.lsp = {
   minihipatterns_hexcolor_disable = {
-    -- cssls
+    -- biome
     css = true,
     scss = true,
+    html = true,
+    javascript = true,
     -- lua_ls
     lua = true,
     -- r_language_server
